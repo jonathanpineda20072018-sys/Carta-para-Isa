@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21161d">
+  <meta name="description" content="Una carta para Isabela, con lotos, tulipanes y mucho cariño.">
+  <title>Una carta para Isabela</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="intro" id="inicio" aria-labelledby="intro-title">
+      <div class="night-sky" aria-hidden="true">
+        <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✦</span><span class="sparkle s4">✧</span>
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+      </div>
+
+      <div class="intro-copy">
+        <h1 id="intro-title">PARA LA NIÑA...<br><em>💗 MAS LINDA DEL MUNDO💗 </em></h1>
+        <p class="intro-subtitle">No puedo darte flores aún físicas, pero te puedo dar una cartita con tus flores favoritas🫶🏻.</p>
+      </div>
+
+      <div class="letter-stage">
+        <img class="flower-art tulip-art" src="images/tulip-bouquet.png" alt="Ramo de tulipanes rosados">
+        <img class="flower-art lotus-art" src="images/lotus.png" alt="Flor de loto rosada">
+
+        <button class="envelope-button" id="open-letter" type="button" aria-label="Abrir la carta">
+          <span class="envelope-shadow" aria-hidden="true"></span>
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span>
+            <span class="envelope-paper"><span class="paper-rule"></span><span class="paper-rule short"></span></span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="seal"><span>♡</span></span>
+          </span>
+          <span class="button-hint">Toca para abrir</span>
+        </button>
+      </div>
+
+      <div class="intro-footer"><span>HECHA CON CARIÑO</span><span class="footer-heart">♡</span><span>PARA ISABELA MI CUBANA PRECIOSA 💗 </span></div>
+    </section>
+
+    <div class="flower-veil" id="flower-veil" aria-hidden="true"></div>
+
+    <section class="letter-page" id="carta" aria-labelledby="letter-title" hidden>
+      <div class="letter-glow" aria-hidden="true"></div>
+      <div class="letter-shell">
+        <header class="letter-header">
+          <p class="eyebrow ink"><span class="eyebrow-line"></span> 🫶🏻FOR MY BEST FRIEND🫶🏻 <span class="eyebrow-line"></span></p>
+          <h2 id="letter-title">ISABELA, TE ADORO<br><em>CON TODO MI SER</em></h2>
+          <div class="divider-heart" aria-hidden="true"><span></span>♡<span></span></div>
+        </header>
+
+        <div class="letter-body">
+          <article class="note-card">
+            <!-- Puedes cambiar libremente el texto de esta carta. -->
+            <p>Holaaaaaa, te hago esta cartita para decirte que desde que llegaste a mi vida, alegras mis días solo con platicar un ratito contigo🫶🏻, tu hiciste que mi 2026 no fuera tan malo jijiji, literalmente lo único bonito de mi 2026 fue cuando de conocí 💕. Eres mi amiga, mi mejor amiga y espero q algún día seamos algo mas que solo amigos...</p>
+            <p>Te amoooo muchisimoooo, te amo por tu forma de ser, por las risas que compartimos en el día y en la noches que la pasamos juntos, te amo por lo fácil que me haces sentir seguro contigo, por lo hermosa que estas, simplemente no hay palabras que describan lo especial que eres para mi💕.</p>
+            <p>Mi corazoncito y alma te eligieron y eso no va a cambiar nunca, es una promesa que no voy a romper jamás, quiero que sepas que puedes contar conmigo siempre, tanto en los días buenos como en los días malos, me encanta que podemos reírnos de cualquier cosa, hablar de todo y también quedarnos en silencio sin que sea incomodo, Te amo con todo mi corazon, nunca olvides lo importante que eres para mi🫶🏻.</p>
+            <span class="note-sparkle sparkle-a" aria-hidden="true">✧</span>
+            <span class="note-sparkle sparkle-b" aria-hidden="true">✦</span>
+          </article>
+
+          <aside class="photo-aside">
+            <p class="photo-intro">RECUERDITOS, <em>contigo.🫶🏻</em></p>
+            <figure class="stitched-frame photo-one">
+              <div class="fabric-mat"><img src="images/recuerdo-atardecer.jpg" alt="Dos personajes juntos bajo la luz cálida de un atardecer" loading="lazy"></div>
+              <figcaption>TE KELO MUCHO🫶🏻 <span>✿</span></figcaption>
+            </figure>
+            <figure class="stitched-frame photo-two">
+              <div class="fabric-mat"><img src="images/recuerdo-nocturno.png" alt="Dos personajes de cabello rosa posando juntos en un escenario de estrellas" loading="lazy"></div>
+              <figcaption>ME ENCANTA COMO HACEMOS MATCH 🫶🏻 <span>✧</span></figcaption>
+            </figure>
+          </aside>
+        </div>
+
+        <footer class="letter-footer">
+          <span>GUARDA ESTA CARTA CERQUITA</span>
+          <span class="footer-flower" aria-hidden="true">❀</span>
+          <button id="back-to-cover" type="button">Volver a la portada ↑</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21161d">
+  <title>Crear QR · Una carta para ti</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 22px; color: #4c3440; background: radial-gradient(ellipse at 50% 0%,#593849,#21161d 67%); font-family: 'Segoe UI',sans-serif; }
+    main { width: min(100%,520px); padding: clamp(26px,7vw,48px); background: #fbf3e8; border: 1px solid #d8b884; box-shadow: 0 22px 70px #110c11a8; text-align: center; }
+    .eyebrow { color: #9a6c70; font-size: 10px; letter-spacing: .25em; }
+    h1 { margin: 14px 0 10px; font: 400 clamp(36px,8vw,52px)/.95 Georgia,serif; }
+    h1 em { color: #ae686f; }
+    p { color: #725e63; line-height: 1.6; }
+    form { margin-top: 24px; text-align: left; }
+    label { display: block; margin-bottom: 8px; color: #72565e; font-size: 13px; }
+    input { width: 100%; padding: 13px 14px; border: 1px solid #d5bba2; border-radius: 2px; background: #fffdf7; color: #49363d; font-size: 15px; }
+    button { width: 100%; margin-top: 12px; padding: 13px; border: 0; background: #8d4654; color: #fff8f1; cursor: pointer; font-size: 14px; letter-spacing: .04em; }
+    button:focus-visible,input:focus-visible { outline: 2px solid #ba7a79; outline-offset: 3px; }
+    #result { display: none; margin-top: 24px; padding: 20px; background: white; border: 1px dashed #cb9d8e; }
+    #result.visible { display: block; }
+    #qr { display: block; width: min(100%,300px); aspect-ratio: 1; object-fit: contain; margin: auto; }
+    #qr-link { display: inline-block; margin-top: 12px; color: #89565f; }
+    .note { margin-top: 22px; font-size: 11px; color: #98747a; }
+    @media print { body { display: block; background: white; padding: 0; } main { margin: auto; border: 0; box-shadow: none; } form,.note { display: none; } #result { display: block; border: 0; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">EL ÚLTIMO PASITO</p>
+    <h1>Prepara tu<br><em>código QR</em></h1>
+    <p>Después de publicar la carta, pega aquí su dirección web. El código llevará directamente a la portada animada.</p>
+    <form id="qr-form">
+      <label for="page-url">Dirección pública de la página</label>
+      <input id="page-url" name="url" type="url" inputmode="url" placeholder="https://tu-sitio.com/carta-para-ti/" required>
+      <button type="submit">Crear código QR</button>
+    </form>
+    <section id="result" aria-live="polite">
+      <img id="qr" alt="Código QR para abrir la carta">
+      <a id="qr-link" target="_blank" rel="noopener">Abrir imagen del QR</a>
+      <p>Ya puedes imprimir esta imagen o guardarla desde tu navegador.</p>
+      <button type="button" onclick="window.print()">Imprimir QR</button>
+    </section>
+    <p class="note">Para generarlo, esta herramienta envía la dirección pública a QR Server. La página de la carta no necesita conexión para mostrar sus imágenes y animaciones.</p>
+  </main>
+  <script>
+    const form = document.querySelector('#qr-form');
+    const input = document.querySelector('#page-url');
+    const result = document.querySelector('#result');
+    const qr = document.querySelector('#qr');
+    const qrLink = document.querySelector('#qr-link');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const address = new URL(input.value.trim());
+      if (!['http:', 'https:'].includes(address.protocol)) {
+        input.setCustomValidity('Usa una dirección pública que empiece con https://');
+        input.reportValidity();
+        return;
+      }
+      input.setCustomValidity('');
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=12&data=${encodeURIComponent(address.href)}`;
+      qr.src = qrUrl;
+      qrLink.href = qrUrl;
+      result.classList.add('visible');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    const params = new URLSearchParams(location.search);
+    if (params.has('url')) { input.value = params.get('url'); form.requestSubmit(); }
+  </script>
+</body>
+</html>
